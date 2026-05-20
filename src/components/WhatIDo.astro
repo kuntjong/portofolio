@@ -1,0 +1,89 @@
+---
+// src/components/WhatIDo.astro
+---
+
+<section id="services" class="min-h-screen w-full bg-retro-cream relative overflow-hidden border-t-2 border-retro-dark">
+    
+    <div class="marquee-container absolute top-0 left-0 w-full bg-retro-red py-2 md:py-4 flex items-center z-20 select-none overflow-hidden border-b-2 border-retro-dark cursor-pointer group">
+        <div class="animate-marquee flex whitespace-nowrap group-hover:pause-animation">
+            {[...Array(15)].map(() => (
+                <h2 class="text-[10vw] md:text-[6vw] font-black text-retro-cream leading-none tracking-tighter pr-10 md:pr-20 uppercase italic">
+                    02 WHAT I DO — 
+                </h2>
+            ))}
+        </div>
+    </div>
+
+    <div class="absolute inset-0 pointer-events-none overflow-hidden opacity-20 z-0">
+        <svg class="absolute top-[25%] left-[5%] animate-spin-slow" width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" fill="#B03333"/>
+        </svg>
+
+        <div class="absolute top-[45%] right-[8%] rotate-12 border-2 border-retro-dark p-1 bg-retro-cream hidden md:block">
+            <div class="w-20 h-10 bg-retro-dark flex gap-1 p-1">
+                <div class="w-1 h-full bg-retro-cream"></div><div class="w-3 h-full bg-retro-cream"></div>
+                <div class="w-0.5 h-full bg-retro-cream"></div><div class="w-2 h-full bg-retro-cream"></div>
+                <div class="w-1.5 h-full bg-retro-cream"></div>
+            </div>
+            <p class="text-[8px] font-bold text-center mt-1">SYS-DATA-2026</p>
+        </div>
+
+        <div class="absolute bottom-[10%] left-[45%] grid grid-cols-4 gap-2">
+            {[...Array(16)].map(() => <div class="w-2 h-2 bg-retro-red rounded-full"></div>)}
+        </div>
+    </div>
+
+    <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-y-16 px-6 md:px-20 pt-40 md:pt-64 pb-24">
+        
+        <div class="md:col-span-6 md:col-start-1 flex flex-col gap-10 reveal-item">
+            <div class="flex items-center gap-6">
+                <div class="p-3 bg-retro-red text-retro-cream -rotate-3 border-2 border-retro-dark shadow-[4px_4px_0px_0px_rgba(26,26,26,1)]">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+                </div>
+                <h3 class="text-3xl md:text-6xl font-black uppercase text-retro-dark leading-none">Graphic<br/>Design</h3>
+            </div>
+            
+            <ul class="space-y-5 border-l-4 md:border-l-8 border-retro-red pl-6 md:pl-10">
+                {["Desain Logo & Branding Identitas Visual", "Pembuatan Poster, Flyer, & Materi Promosi", "Desain Media Sosial (Instagram, TikTok, FB)", "Typography & Komposisi Visual Editorial", "Digital Illustration & Photo Manipulation"].map((item, index) => (
+                    <li style={`transition-delay: ${index * 100}ms`} class="text-base md:text-2xl font-bold uppercase tracking-tight text-retro-dark hover:text-retro-red transition-all duration-300 cursor-default reveal-item">— {item}</li>
+                ))}
+            </ul>
+        </div>
+
+        <div class="md:col-span-6 md:col-start-7 flex flex-col gap-10 md:mt-40 reveal-item">
+            <div class="flex items-center gap-6">
+                <div class="p-3 bg-retro-dark text-retro-cream rotate-3 border-2 border-retro-red shadow-[4px_4px_0px_0px_rgba(176,51,51,1)]">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+                </div>
+                <h3 class="text-3xl md:text-6xl font-black uppercase text-retro-dark leading-none">Web<br/>Engineering</h3>
+            </div>
+            
+            <ul class="space-y-5 border-l-4 md:border-l-8 border-retro-dark pl-6 md:pl-10">
+                {["Sistem Informasi & Analisis Kebutuhan Bisnis", "Development Landing Page & Web Portofolio", "Integrasi Database & Manajemen Data User", "Optimasi Kecepatan & SEO (Performance-First)", "UI/UX Design dengan Fokus pada User Journey"].map((item, index) => (
+                    <li style={`transition-delay: ${(index + 5) * 100}ms`} class="text-base md:text-2xl font-bold uppercase tracking-tight text-retro-dark hover:text-retro-red transition-all duration-300 cursor-default reveal-item">— {item}</li>
+                ))}
+            </ul>
+        </div>
+    </div>
+</section>
+
+<style>
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .animate-marquee { animation: marquee 20s linear infinite; }
+    .animate-spin-slow { animation: spin-slow 12s linear infinite; }
+    
+    /* Logic Pause on Hover */
+    .group:hover .animate-marquee { animation-play-state: paused !important; }
+
+    .reveal-item { opacity: 0; transform: translateY(20px); transition: all 0.6s cubic-bezier(0.17, 0.55, 0.55, 1); }
+    .reveal-item.active { opacity: 1; transform: translateY(0); }
+</style>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal-item').forEach(el => observer.observe(el));
+</script>

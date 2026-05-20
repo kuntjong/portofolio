@@ -1,0 +1,119 @@
+---
+// src/layouts/MainLayout.astro
+const { title } = Astro.props;
+import '../styles/global.css';
+---
+
+<html lang="id">
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta name="viewport" content="width=device-width" />
+        <title>{title}</title>
+    </head>
+    <body class="bg-retro-cream text-retro-dark font-display antialiased overflow-x-hidden">
+        
+        <div id="cursor-container" class="fixed top-0 left-0 pointer-events-none z-[9999] hidden md:block">
+            <svg id="eyedropper-svg" width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-lg transition-transform duration-75 ease-out">
+                <path d="M7.5 16.5L18.5 5.5C19.3284 4.67157 20.6716 4.67157 21.5 5.5C22.3284 6.32843 22.3284 7.67157 21.5 8.5L10.5 19.5L7.5 16.5ZM7.5 16.5L4.5 19.5L3.5 20.5L6.5 17.5L7.5 16.5Z" fill="white" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3.5 20.5L6.5 17.5M7.5 16.5L10.5 19.5L7.5 16.5Z" fill="black" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M11 7L13 9M18.5 5.5L15.5 8.5" stroke="#B03333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+
+        <slot />
+
+        <script>
+            // Menggunakan Type Casting agar TypeScript tidak error
+            const cursorContainer = document.getElementById('cursor-container') as HTMLElement | null;
+            const eyedropperSvg = document.getElementById('eyedropper-svg') as SVGElement | null;
+            const clickSound = new Audio('assets/gunshot.mp3');
+            clickSound.volume = 0.3;
+
+            let lastX = 0;
+            let lastY = 0;
+            const ghostColors = ["#B03333", "#33B0A4", "#B0A433", "#A433B0"];
+            let colorIndex = 0;
+
+            document.addEventListener('mousemove', (e) => {
+                if (!cursorContainer || !eyedropperSvg) return;
+
+                // Gerakan Kursor Utama
+                cursorContainer.style.transform = `translate3d(${e.clientX - 4}px, ${e.clientY - 30}px, 0)`;
+
+                // Logika Ghosting
+                const distance = Math.hypot(e.clientX - lastX, e.clientY - lastY);
+                if (distance > 15) {
+                    const ghost = eyedropperSvg.cloneNode(true) as SVGElement;
+                    ghost.style.position = 'fixed';
+                    ghost.style.left = `${e.clientX - 4}px`;
+                    ghost.style.top = `${e.clientY - 30}px`;
+                    ghost.style.zIndex = '9998';
+                    ghost.style.pointerEvents = 'none';
+                    
+                    const paths = ghost.querySelectorAll('path');
+                    if (paths.length > 0) {
+                        paths[0].setAttribute('fill', ghostColors[colorIndex]);
+                    }
+                    colorIndex = (colorIndex + 1) % ghostColors.length;
+
+                    document.body.appendChild(ghost);
+
+                    ghost.animate([
+                        { transform: 'scale(1)', opacity: 0.6 },
+                        { transform: `translate(${(Math.random() - 0.5) * 20}px, ${(Math.random() - 0.5) * 20}px) scale(0.5)`, opacity: 0 }
+                    ], {
+                        duration: 500,
+                        easing: 'ease-out'
+                    }).onfinish = () => ghost.remove();
+                }
+                lastX = e.clientX;
+                lastY = e.clientY;
+            });
+
+            document.addEventListener('mousedown', () => {
+                if (eyedropperSvg) eyedropperSvg.style.transform = "rotate(-15deg) scale(0.9)";
+                clickSound.currentTime = 0;
+                clickSound.play().catch(() => {});
+            });
+
+            document.addEventListener('mouseup', () => {
+                if (eyedropperSvg) eyedropperSvg.style.transform = "";
+            });
+
+            const initHover = () => {
+                const interactives = document.querySelectorAll('a, button');
+                interactives.forEach(el => {
+                    el.addEventListener('mouseenter', () => {
+                        if (eyedropperSvg) {
+                            eyedropperSvg.style.transform = "scale(1.3)";
+                            const paths = eyedropperSvg.querySelectorAll('path');
+                            if (paths.length > 0) paths[0].setAttribute('fill', '#B03333');
+                        }
+                    });
+                    el.addEventListener('mouseleave', () => {
+                        if (eyedropperSvg) {
+                            eyedropperSvg.style.transform = "";
+                            const paths = eyedropperSvg.querySelectorAll('path');
+                            if (paths.length > 0) paths[0].setAttribute('fill', 'white');
+                        }
+                    });
+                });
+            };
+
+            initHover();
+            document.addEventListener('astro:page-load', initHover);
+        </script>
+    </body>
+</html>
+
+<style is:global>
+  body {
+    background-image: url("https://www.transparenttextures.com/patterns/p6.png");
+  }
+  @media (min-width: 768px) {
+    html, body, a, button {
+      cursor: none !important;
+    }
+  }
+</style>

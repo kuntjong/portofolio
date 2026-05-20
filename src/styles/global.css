@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --color-retro-red: #A62626; /* Merah dari PDF Anda */
+  --color-retro-cream: #F4F1EA; /* Background putih gading */
+  --color-retro-yellow: #EBC06D; /* Aksen kuning retro */
+  --color-retro-dark: #2D2D2D; /* Teks abu-abu gelap */
+  
+  --font-display: "Inter", sans-serif;
+  
+  /* Definisi Animasi Marquee */
+  --animate-marquee: marquee 30s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Tekstur Kertas Retro untuk kesan identik */
+body {
+  background-color: var(--color-retro-cream);
+  background-image: url("https://www.transparenttextures.com/patterns/p6.png");
+}

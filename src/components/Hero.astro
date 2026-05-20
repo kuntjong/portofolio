@@ -1,0 +1,78 @@
+---
+// src/components/Hero.astro
+---
+
+<section class="relative h-screen w-full flex flex-col bg-retro-cream overflow-hidden">
+    
+    <div class="absolute top-[8%] md:top-[1%] w-full flex items-center z-0 select-none overflow-hidden">
+        <div class="animate-marquee flex whitespace-nowrap">
+            {[...Array(10)].map(() => (
+                <h1 class="text-[32vw] md:text-[28vw] font-black text-retro-red leading-none tracking-tighter pr-10 md:pr-20 uppercase">
+                    ABOUT ME 
+                </h1>
+            ))}
+        </div>
+    </div>
+
+    <div class="absolute top-[25%] md:top-[53%] w-full z-20 flex justify-between px-6 md:px-20 pointer-events-none">
+        <p class="font-black uppercase tracking-tighter text-lg md:text-5xl text-retro-dark">Graphic<br class="md:hidden"/> Designer</p>
+        <p class="font-black uppercase tracking-tighter text-lg md:text-5xl text-retro-dark text-right">Web<br class="md:hidden"/> Developer</p>
+    </div>
+
+    <div class="absolute inset-0 z-10 flex justify-center items-end pointer-events-none">
+        <img 
+            src="assets/2Trans.png" 
+            alt="Allif Itmamul Wafa" 
+            class="w-auto h-[75vh] md:h-[95vh] object-contain object-bottom drop-shadow-2xl translate-y-[0%] md:translate-y-[20%]"
+        />
+    </div>
+
+    <div class="absolute bottom-6 md:bottom-12 w-full z-30 px-4 md:px-12 flex flex-col gap-6 md:gap-8">
+    
+    <div class="relative w-full flex justify-between items-end">
+        <div class="flex items-start gap-2 md:gap-4 max-w-[130px] md:max-w-[400px]">
+            <div class="text-retro-red mt-1 scale-100 md:scale-150">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </div>
+            <div class="flex flex-col border-l-[3px] md:border-l-[6px] border-retro-red pl-2 md:pl-5">
+                <p class="text-[9px] md:text-xl font-black uppercase tracking-tighter leading-none text-retro-dark">
+                    BASED<br/>SLEMAN, YOGYAKARTA
+                </p>
+            </div>
+        </div>
+
+        <div class="flex items-end gap-2 md:gap-4 text-right max-w-[130px] md:max-w-[400px]">
+            <div class="flex flex-col border-r-[3px] md:border-r-[6px] border-retro-red pr-2 md:pr-5">
+                <p class="text-[9px] md:text-xl font-black uppercase tracking-tighter leading-none text-retro-dark">
+                    ALLIF ITMAMUL WAFA<br/>22 YEARS OLD
+                </p>
+            </div>
+            <div class="text-retro-red mb-1 scale-100 md:scale-150">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            </div>
+        </div>
+    </div>
+
+    <div class="w-full flex justify-center border-t border-retro-dark/10 pt-2 md:pt-4">
+        <div class="flex flex-wrap justify-center items-center gap-x-4 gap-y-2 md:gap-12">
+        {
+            [
+                { name: 'Read CV', url: '#' },
+                { name: 'Linkedin', url: 'https://www.linkedin.com/in/allif-wafa-9844972ba' },
+                { name: 'Behance', url: 'https://www.behance.net/kuntjonghouse' },
+                { name: 'Saasforge Studio', url: 'https://saasforgestudio.my.id/' }
+            ].map((item) => (
+                <a 
+                    href={item.url} 
+                    target={item.url !== '#' ? "_blank" : "_self"}
+                    rel="noopener noreferrer"
+                    class="text-[8px] md:text-sm font-black uppercase tracking-widest text-retro-dark border-b border-transparent hover:border-retro-red hover:text-retro-red transition-all duration-300"
+                >
+                    {item.name}
+                </a>
+            ))
+        }
+    </div>
+    </div>
+</div>
+</section>

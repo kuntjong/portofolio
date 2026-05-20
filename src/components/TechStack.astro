@@ -1,0 +1,208 @@
+---
+const coreTech = [
+  { name: 'React', icon: 'React.png', desc: 'Library untuk membangun UI yang dinamis.' },
+  { name: 'Astro', icon: 'Astro.png', desc: 'Framework modern untuk performa web maksimal.' },
+  { name: 'JavaScript', icon: 'JS.png', desc: 'Logika utama di balik setiap interaksi digital.' },
+  { name: 'Figma', icon: 'Figma.png', desc: 'Membuat tampilan aplikasi mobile, situs web, hingga prototipe interaktif. ' },
+  { name: 'CSS', icon: 'Tailwind.png', desc: 'Styling sistem dengan presisi pixel.' }
+];
+
+const supportTech = [
+  { name: 'Laravel', icon: 'Laravel.png', desc: 'Backend framework untuk sistem yang robust.' },
+  { name: 'Filament', icon: 'Filament.png', desc: 'TALL stack admin panel untuk manajemen data.' },
+  { name: 'Photoshop', icon: 'PS.png', desc: 'Manipulasi gambar dan digital imaging.' },
+  { name: 'Illustrator', icon: 'AI.png', desc: 'Desain vektor untuk branding dan aset visual.' },
+  { name: 'Canva', icon: 'Canva.png', desc: 'Tools cepat untuk layouting media sosial.' }
+];
+---
+
+<section id="tech" class="h-screen w-full bg-[#8b5a2b] relative overflow-hidden flex items-center justify-center border-t-4 border-[#1a1a1a] wood-grain">
+    
+    <audio id="vinyl-audio" loop src="/assets/bg-music.mp3"></audio>
+
+    <div id="music-prompt" class="absolute inset-0 z-[100] flex items-center justify-center bg-[#1a1a1a]/90 backdrop-blur-md p-6">
+        <div class="bg-[#f4f1ea] border-[10px] border-[#1a1a1a] p-12 max-w-md w-full shadow-[30px_30px_0px_0px_rgba(176,51,51,1)] text-center relative">
+            <h2 class="text-5xl font-black text-[#b03333] uppercase mb-8 italic tracking-tighter leading-none">DO YOU LIKE MUSIC?</h2>
+            <div class="flex gap-4">
+                <button id="btn-yes" class="flex-1 py-4 bg-[#1a1a1a] text-white font-black text-2xl hover:bg-[#b03333] transition-all shadow-[8px_8px_0px_0px_rgba(176,51,51,1)] cursor-pointer">YES</button>
+                <button id="btn-no" class="flex-1 py-4 border-4 border-[#1a1a1a] text-[#1a1a1a] font-black text-2xl hover:bg-white/50 transition-all cursor-pointer">NO</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="relative w-[95vw] h-[90vh] flex items-center justify-center gap-4 px-4">
+        
+        <div class="hidden xl:flex w-[320px] h-[85vh] bg-[#1a1a1a] rounded-3xl border-[10px] border-[#222] flex-col items-center justify-around py-12 shadow-[20px_20px_0px_0px_rgba(0,0,0,0.3)]">
+            <div class="w-44 h-44 bg-[#111] rounded-full border-8 border-[#222] flex items-center justify-center shadow-inner">
+                <div class="w-16 h-16 bg-black rounded-full shadow-[0_0_20px_rgba(255,0,0,0.1)]"></div>
+            </div>
+            <div class="w-32 h-32 bg-[#111] rounded-full border-8 border-[#222] flex items-center justify-center shadow-inner">
+                <div class="w-12 h-12 bg-black rounded-full"></div>
+            </div>
+            <div class="flex gap-4">
+                <div class="w-4 h-4 bg-red-600 rounded-full animate-pulse shadow-[0_0_10px_red]"></div>
+                <div class="w-4 h-4 bg-red-900 rounded-full"></div>
+            </div>
+        </div>
+
+        <div class="relative aspect-square h-full bg-[#a67c52] rounded-[40px] border-[12px] border-[#1a1a1a] shadow-[25px_25px_0px_0px_rgba(0,0,0,0.4)] flex items-center justify-center p-8 overflow-hidden">
+            <div class="absolute inset-0 opacity-30 pointer-events-none wood-pattern-overlay"></div>
+
+            <div id="tonearm" class="tonearm-idle absolute top-10 right-10 w-6 h-[45%] bg-[#1a1a1a] origin-top z-50 rounded-full shadow-2xl border-r-4 border-white/10 hidden md:block transition-transform duration-1000 ease-in-out">
+                 <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-12 h-16 bg-[#b03333] border-4 border-[#1a1a1a] shadow-lg"></div>
+            </div>
+
+            <div id="vinyl-record" class="relative w-full h-full rounded-full bg-[#121212] border-[15px] border-[#1a1a1a] shadow-[0_0_120px_rgba(0,0,0,0.8)] flex items-center justify-center overflow-hidden paused-spin">
+                <div class="absolute inset-0 opacity-25">
+                    {[...Array(18)].map((_, i) => (
+                        <div class="absolute inset-0 border-[1.5px] border-white/30 rounded-full" style={`margin: ${i * 5}%`}></div>
+                    ))}
+                </div>
+                <svg class="absolute inset-0 w-full h-full p-1 opacity-50" viewBox="0 0 100 100">
+                    <path id="vinylPath" fill="transparent" d="M 50, 50 m -43, 0 a 43,43 0 1,1 86,0 a 43,43 0 1,1 -86,0" />
+                    <text class="fill-white font-black uppercase italic text-[3px] tracking-[0.5em]">
+                        <textPath href="#vinylPath">TECH STACK — SOFTWARE — DESIGN TOOLS — ALLIF CORE RECORDS — EST. 2026 —</textPath>
+                    </text>
+                </svg>
+                <div class="relative z-40 w-[28%] h-[28%] bg-[#b03333] rounded-full border-[8px] border-[#1a1a1a] flex items-center justify-center shadow-inner">
+                     <img src="/assets/head.png" alt="Allif" class="w-[80%] h-[80%] object-contain drop-shadow-lg" />
+                </div>
+            </div>
+
+            <div class="absolute inset-0 spin-container paused-spin orbit-group">
+                {coreTech.map((tech, index) => (
+                    <div class="absolute top-1/2 left-1/2 w-16 h-16 md:w-20 md:h-20"
+                        style={`margin-top: -48px; margin-left: -48px; --rot: ${index * (360 / coreTech.length)}deg; transform: rotate(var(--rot)) translateY(-20vh) rotate(calc(-1 * var(--rot)));`}>
+                        <button class="tech-card group" data-name={tech.name} data-desc={tech.desc}>
+                            <div class="w-full h-full p-3 group-hover:-translate-y-3 transition-all duration-300">
+                                <img src={`/icons/${tech.icon}`} alt={tech.name} class="w-full h-full object-contain group-hover:invert transition-all" />
+                            </div>
+                        </button>
+                    </div>
+                ))}
+            </div>
+
+            <div class="absolute inset-0 spin-container-reverse paused-spin orbit-group">
+                {supportTech.map((tech, index) => (
+                    <div class="absolute top-1/2 left-1/2 w-12 h-12 md:w-18 md:h-18"
+                        style={`margin-top: -32px; margin-left: -32px; --rot: ${index * (360 / supportTech.length)}deg; transform: rotate(var(--rot)) translateY(-28vh) rotate(calc(-1 * var(--rot)));`}>
+                        <button class="tech-card group" data-name={tech.name} data-desc={tech.desc}>
+                            <div class="w-full h-full p-2 group-hover:-translate-y-2 transition-all duration-300">
+                                <img src={`/icons/${tech.icon}`} alt={tech.name} class="w-full h-full object-contain" />
+                            </div>
+                        </button>
+                    </div>
+                ))}
+            </div>
+        </div>
+
+        <div class="hidden xl:flex w-[320px] h-[85vh] bg-[#1a1a1a] rounded-3xl border-[10px] border-[#222] flex-col items-center justify-around py-12 shadow-[-20px_20px_0px_0px_rgba(0,0,0,0.3)]">
+            <div class="w-44 h-44 bg-[#111] rounded-full border-8 border-[#222] flex items-center justify-center shadow-inner">
+                <div class="w-16 h-16 bg-black rounded-full"></div>
+            </div>
+            <div class="w-32 h-32 bg-[#111] rounded-full border-8 border-[#222] flex items-center justify-center shadow-inner">
+                <div class="w-12 h-12 bg-black rounded-full"></div>
+            </div>
+            <div class="w-full px-10 space-y-4">
+                <div class="h-2 bg-red-950 w-full rounded-full overflow-hidden">
+                    <div id="volume-bar" class="h-full bg-red-500 w-0 transition-all duration-1000 shadow-[0_0_15px_rgba(239,68,68,0.5)]"></div>
+                </div>
+                <div class="flex justify-between text-[#b03333] font-black italic text-xs">
+                    <span>L-CH</span>
+                    <span>R-CH</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tech-modal" class="fixed inset-0 z-[200] flex items-center justify-center bg-[#1a1a1a]/95 hidden backdrop-blur-sm p-6">
+        <div class="bg-[#f4f1ea] border-[10px] border-[#1a1a1a] p-10 max-w-lg w-full shadow-[30px_30px_0px_0px_rgba(176,51,51,1)]">
+            <h2 id="modal-title" class="text-6xl font-black text-[#b03333] uppercase mb-4 italic tracking-tighter"></h2>
+            <p id="modal-desc" class="text-2xl font-bold text-[#1a1a1a] mb-10 leading-tight"></p>
+            <button id="close-modal" class="w-full py-5 bg-[#1a1a1a] text-white font-black text-2xl hover:bg-[#b03333] transition-all uppercase shadow-[5px_5px_0px_0px_rgba(176,51,51,1)]">CLOSE</button>
+        </div>
+    </div>
+</section>
+
+<style>
+    .wood-grain { background-color: #8b5a2b; background-image: repeating-linear-gradient(90deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 40px); }
+    .wood-pattern-overlay { background-image: url("https://www.transparenttextures.com/patterns/wood-pattern.png"); }
+    .tonearm-idle { transform: rotate(0deg); }
+    .tonearm-playing { transform: rotate(23deg); }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spin-rev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    .spin-container { animation: spin 50s linear infinite; }
+    .spin-container-reverse { animation: spin-rev 70s linear infinite; }
+    #vinyl-record { animation: spin 50s linear infinite; }
+    .paused-spin { animation-play-state: paused !important; }
+    .orbit-group { pointer-events: none; }
+    .tech-card { pointer-events: auto; }
+</style>
+
+<script>
+    const section = document.getElementById('tech');
+    const musicPrompt = document.getElementById('music-prompt');
+    const audio = document.getElementById('vinyl-audio') as HTMLAudioElement;
+    const tonearm = document.getElementById('tonearm');
+    const vinyl = document.getElementById('vinyl-record');
+    const orbits = document.querySelectorAll('.spin-container, .spin-container-reverse');
+    const volBar = document.getElementById('volume-bar');
+
+    let hasAnswered = false;
+
+    const lock = () => {
+        document.body.style.overflow = 'hidden';
+        section?.scrollIntoView({ behavior: 'smooth' });
+    };
+
+    const unlock = () => {
+        document.body.style.overflow = '';
+    };
+
+    // Definisikan observernya di variabel biar bisa kita matiin nanti
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            // Kunci HANYA jika masuk layar DAN belum pernah jawab
+            if (entry.isIntersecting && !hasAnswered) {
+                lock();
+            }
+        });
+    }, { threshold: 0.6 });
+
+    if (section) observer.observe(section);
+
+    function startExperience(playMusic: boolean) {
+        hasAnswered = true; 
+        musicPrompt?.classList.add('hidden');
+        unlock(); 
+
+        // INI KUNCINYA: Suruh observer berhenti mantau section ini
+        if (section) {
+            observer.unobserve(section);
+        }
+
+        if (playMusic) {
+            audio.play();
+            tonearm?.classList.replace('tonearm-idle', 'tonearm-playing');
+            vinyl?.classList.remove('paused-spin');
+            orbits.forEach(el => el.classList.remove('paused-spin'));
+            if(volBar) volBar.style.width = '70%';
+        }
+    }
+
+    document.getElementById('btn-yes')?.addEventListener('click', () => startExperience(true));
+    document.getElementById('btn-no')?.addEventListener('click', () => startExperience(false));
+    // Modal logic tetap aman
+    const modal = document.getElementById('tech-modal');
+    document.querySelectorAll('.tech-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+            modal?.classList.remove('hidden');
+            lock(); 
+        });
+    });
+
+    document.getElementById('close-modal')?.addEventListener('click', () => {
+        modal?.classList.add('hidden');
+        unlock();
+    });
+</script>
