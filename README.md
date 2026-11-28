@@ -12,6 +12,13 @@ npm run dev
 Open `http://localhost:4321/keystatic` for the CMS.
 The CMS uses Keystatic Cloud in local development and production.
 
+## Menu and redirects
+
+Use the **Menu dan redirect** setting in Keystatic to edit the links displayed
+in the hero section and define URL redirects. Redirect paths must start with
+`/` (for example, `/cv`) and point to a non-empty destination. Redirect changes
+are applied when the site is rebuilt and deployed.
+
 ## Keystatic Cloud setup
 
 1. Create a project at https://keystatic.com/cloud.

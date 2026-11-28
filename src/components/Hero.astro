@@ -2,14 +2,17 @@
 import { getEntry } from 'astro:content';
 
 const profileEntry = await getEntry('settings', 'profile');
+const navigationEntry = await getEntry('settings', 'navigation');
 const profile = profileEntry?.data as {
   name: string;
   rolePrimary: string;
   roleSecondary: string;
   location: string;
   age: string;
-  cvUrl: string;
   portrait: string;
+};
+const navigation = navigationEntry?.data as {
+  menu: Array<{ name: string; url: string; newTab: boolean }>;
 };
 ---
 
@@ -67,16 +70,11 @@ const profile = profileEntry?.data as {
     <div class="w-full flex justify-center border-t border-retro-dark/10 pt-2 md:pt-4">
         <div class="flex flex-wrap justify-center items-center gap-x-4 gap-y-2 md:gap-12">
         {
-            [
-                { name: 'Read CV', url: profile.cvUrl },
-                { name: 'Linkedin', url: 'https://www.linkedin.com/in/allif-wafa-9844972ba' },
-                { name: 'Behance', url: 'https://www.behance.net/kuntjonghouse' },
-                { name: 'Saasforge Studio', url: 'https://saasforgestudio.my.id/' }
-            ].map((item) => (
+            navigation.menu.map((item) => (
                 <a 
                     href={item.url} 
-                    target={item.url !== '#' ? "_blank" : "_self"}
-                    rel="noopener noreferrer"
+                    target={item.newTab ? "_blank" : undefined}
+                    rel={item.newTab ? "noopener noreferrer" : undefined}
                     class="text-[8px] md:text-sm font-black uppercase tracking-widest text-retro-dark border-b border-transparent hover:border-retro-red hover:text-retro-red transition-all duration-300"
                 >
                     {item.name}

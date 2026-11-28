@@ -1,0 +1,25 @@
+{
+  "menu": [
+    {
+      "name": "Read CV",
+      "url": "#",
+      "newTab": false
+    },
+    {
+      "name": "Linkedin",
+      "url": "https://www.linkedin.com/in/allif-wafa-9844972ba",
+      "newTab": true
+    },
+    {
+      "name": "Behance",
+      "url": "https://www.behance.net/kuntjonghouse",
+      "newTab": true
+    },
+    {
+      "name": "Saasforge Studio",
+      "url": "https://saasforgestudio.my.id/",
+      "newTab": true
+    }
+  ],
+  "redirects": []
+}

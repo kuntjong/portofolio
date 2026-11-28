@@ -52,6 +52,28 @@ export default config({
     }),
   },
   singletons: {
+    navigation: singleton({
+      label: 'Menu dan redirect',
+      path: 'src/content/settings/navigation',
+      format: { data: 'json' },
+      schema: {
+        menu: fields.array(
+          fields.object({
+            name: fields.text({ label: 'Nama menu' }),
+            url: fields.text({ label: 'URL tujuan' }),
+            newTab: fields.checkbox({ label: 'Buka di tab baru' }),
+          }),
+          { label: 'Daftar menu', itemLabel: props => props.fields.name.value || 'Menu' }
+        ),
+        redirects: fields.array(
+          fields.object({
+            from: fields.text({ label: 'Path asal (contoh: /cv)' }),
+            to: fields.text({ label: 'URL tujuan' }),
+          }),
+          { label: 'Daftar redirect', itemLabel: props => props.fields.from.value || 'Redirect' }
+        ),
+      },
+    }),
     profile: singleton({
       label: 'Profil',
       path: 'src/content/settings/profile',
@@ -62,7 +84,6 @@ export default config({
         roleSecondary: fields.text({ label: 'Peran kedua', validation: { length: { min: 1 } } }),
         location: fields.text({ label: 'Lokasi', validation: { length: { min: 1 } } }),
         age: fields.text({ label: 'Umur' }),
-        cvUrl: fields.text({ label: 'URL CV' }),
         portrait: fields.image({
           label: 'Foto hero',
           directory: 'public/assets',
