@@ -11,8 +11,8 @@
       "newTab": true
     },
     {
-      "name": "Saasforge Studio",
-      "url": "https://saasforgestudio.my.id/",
+      "name": "Kuntjong House",
+      "url": "https://kuntjonghouse.com",
       "newTab": true
     },
     {
@@ -21,10 +21,5 @@
       "newTab": true
     }
   ],
-  "redirects": [
-    {
-      "from": "Kuntjong House",
-      "to": "https://kuntjonghouse.com/"
-    }
-  ]
+  "redirects": []
 }
