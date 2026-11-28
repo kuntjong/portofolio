@@ -2,8 +2,6 @@
 import { getCollection } from 'astro:content';
 
 const allProjects = await getCollection('projects');
-// Debug untuk melihat ID di terminal VS Code
-console.log("Daftar Proyek ditemukan:", allProjects.map(p => p.id)); 
 
 const recentProjects = allProjects.sort((a, b) => 
   parseInt(b.data.year) - parseInt(a.data.year)

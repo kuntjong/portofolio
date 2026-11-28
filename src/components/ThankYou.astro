@@ -1,5 +1,13 @@
 ---
-// src/components/ThankYou.astro
+import { getEntry } from 'astro:content';
+
+const contactEntry = await getEntry('settings', 'contact');
+const contact = contactEntry?.data as {
+  thankYouText: string;
+  greeting: string;
+  portrait: string;
+};
+const thankYouLines = contact.thankYouText.split('. ').map(line => line.trim()).filter(Boolean);
 ---
 
 <section class="relative bg-[#f2f0e9] min-h-screen overflow-hidden">  
@@ -13,10 +21,7 @@
 
     <div class="absolute top-10 right-6 md:top-30 md:right-12 max-w-[300px] text-right z-20 animate-fade-in-right">
       <p class="text-[#1a1a1a] font-bold uppercase text-xs md:text-sm leading-tight tracking-tight border-r-2 border-[#b03333] pr-4">
-        THANK YOU FOR SEEING<br/>MY PRESENTATION!<br/>
-        HOPEFULLY IT CAN BE AN<br/>INSPIRATION FOR YOU<br/>
-        TO BUILD A STRONG<br/>PERSONAL BRANDING<br/>
-        AND STAY TRUE TO<br/>YOURSELF.
+        {thankYouLines.map(line => <>{line}{line.endsWith('.') ? '' : '.'}<br /></>)}
       </p>
     </div>
 
@@ -25,7 +30,7 @@
         <div class="absolute bottom-20 -right-10 md:-right-20 w-40 h-40 md:w-64 md:h-64 bg-[#b03333] rounded-full -z-10 animate-pulse-slow"></div>
         
         <img 
-          src="/assets/5Trans.png" 
+          src={contact.portrait}
           alt="Alif Wafa" 
           class="h-[500px] md:h-[750px] w-auto object-contain block drop-shadow-2xl"
         />
@@ -34,7 +39,7 @@
 
     <div class="absolute bottom-10 right-6 md:bottom-20 md:right-12 text-right z-20 animate-fade-in">
       <h3 class="text-[#b03333] text-4xl md:text-3xl font-black leading-none uppercase italic tracking-tighter">
-        CREATIVE<br/>GREETINGS.
+        {contact.greeting}
       </h3>
     </div>
 

@@ -1,0 +1,16 @@
+{
+  "core": [
+    { "name": "React", "icon": "React.png", "description": "Library untuk membangun UI yang dinamis." },
+    { "name": "Astro", "icon": "Astro.png", "description": "Framework modern untuk performa web maksimal." },
+    { "name": "JavaScript", "icon": "JS.png", "description": "Logika utama di balik setiap interaksi digital." },
+    { "name": "Figma", "icon": "Figma.png", "description": "Membuat tampilan aplikasi mobile, situs web, hingga prototipe interaktif." },
+    { "name": "CSS", "icon": "Tailwind.png", "description": "Styling sistem dengan presisi pixel." }
+  ],
+  "support": [
+    { "name": "Laravel", "icon": "Laravel.png", "description": "Backend framework untuk sistem yang robust." },
+    { "name": "Filament", "icon": "Filament.png", "description": "TALL stack admin panel untuk manajemen data." },
+    { "name": "Photoshop", "icon": "PS.png", "description": "Manipulasi gambar dan digital imaging." },
+    { "name": "Illustrator", "icon": "AI.png", "description": "Desain vektor untuk branding dan aset visual." },
+    { "name": "Canva", "icon": "Canva.png", "description": "Tools cepat untuk layouting media sosial." }
+  ]
+}

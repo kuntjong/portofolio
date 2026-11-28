@@ -1,5 +1,16 @@
 ---
-// src/components/Hero.astro
+import { getEntry } from 'astro:content';
+
+const profileEntry = await getEntry('settings', 'profile');
+const profile = profileEntry?.data as {
+  name: string;
+  rolePrimary: string;
+  roleSecondary: string;
+  location: string;
+  age: string;
+  cvUrl: string;
+  portrait: string;
+};
 ---
 
 <section class="relative h-screen w-full flex flex-col bg-retro-cream overflow-hidden">
@@ -21,8 +32,8 @@
 
     <div class="absolute inset-0 z-10 flex justify-center items-end pointer-events-none">
         <img 
-            src="assets/2Trans.png" 
-            alt="Allif Itmamul Wafa" 
+            src={profile.portrait}
+            alt={profile.name}
             class="w-auto h-[75vh] md:h-[95vh] object-contain object-bottom drop-shadow-2xl translate-y-[0%] md:translate-y-[20%]"
         />
     </div>
@@ -36,7 +47,7 @@
             </div>
             <div class="flex flex-col border-l-[3px] md:border-l-[6px] border-retro-red pl-2 md:pl-5">
                 <p class="text-[9px] md:text-xl font-black uppercase tracking-tighter leading-none text-retro-dark">
-                    BASED<br/>SLEMAN, YOGYAKARTA
+                    BASED<br/> {profile.location}
                 </p>
             </div>
         </div>
@@ -44,7 +55,7 @@
         <div class="flex items-end gap-2 md:gap-4 text-right max-w-[130px] md:max-w-[400px]">
             <div class="flex flex-col border-r-[3px] md:border-r-[6px] border-retro-red pr-2 md:pr-5">
                 <p class="text-[9px] md:text-xl font-black uppercase tracking-tighter leading-none text-retro-dark">
-                    ALLIF ITMAMUL WAFA<br/>22 YEARS OLD
+                    {profile.name.toUpperCase()}<br/> {profile.age}
                 </p>
             </div>
             <div class="text-retro-red mb-1 scale-100 md:scale-150">
@@ -57,7 +68,7 @@
         <div class="flex flex-wrap justify-center items-center gap-x-4 gap-y-2 md:gap-12">
         {
             [
-                { name: 'Read CV', url: '#' },
+                { name: 'Read CV', url: profile.cvUrl },
                 { name: 'Linkedin', url: 'https://www.linkedin.com/in/allif-wafa-9844972ba' },
                 { name: 'Behance', url: 'https://www.behance.net/kuntjonghouse' },
                 { name: 'Saasforge Studio', url: 'https://saasforgestudio.my.id/' }

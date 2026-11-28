@@ -1,0 +1,52 @@
+{
+  "items": [
+    {
+      "id": "ch1",
+      "year": "2024 - 2025",
+      "company": "UNIVERSITAS ALMA ATA",
+      "role": "Wordpress Administrator",
+      "description": "Mengelola situs web untuk kinerja optimal, mengembangkan konten strategis, menerapkan praktik terbaik SEO, serta menganalisis data keterlibatan pengguna untuk meningkatkan visibilitas digital kampus.",
+      "details": ["Mengelola dan memperbarui situs web WordPress.", "Mengembangkan konten menarik selaras dengan strategi merek.", "Menerapkan SEO untuk visibilitas situs.", "Menganalisis data keterlibatan pengguna."]
+    },
+    {
+      "id": "ch2",
+      "year": "2024 - 2025",
+      "company": "BEM UNIVERSITAS ALMA ATA",
+      "role": "Departemen Kominfo",
+      "description": "Bertanggung jawab dalam merancang konten media sosial, dokumentasi kegiatan, serta menyusun strategi komunikasi publik untuk memperkuat citra organisasi di platform digital.",
+      "details": ["Merancang dan menjadwalkan konten media sosial.", "Mendesain visual konsisten dengan identitas organisasi.", "Melakukan dokumentasi kegiatan.", "Menyusun laporan aktivitas digital."]
+    },
+    {
+      "id": "ch3",
+      "year": "2025 - Present",
+      "company": "ORBION INSTITUTE",
+      "role": "Web Developer & Graphic Designer",
+      "description": "Mengintegrasikan fungsionalitas teknis dan estetika visual untuk membangun ekosistem digital institusi yang responsif.",
+      "details": ["Mengembangkan dan memelihara website institusi.", "Merancang identitas visual dan aset grafis.", "Melakukan optimasi performa web.", "Berkolaborasi dalam tim kreatif."]
+    },
+    {
+      "id": "ch4",
+      "year": "2023 - 2024",
+      "company": "INSPIRASI STUDIO",
+      "role": "End-to-End Creative & Content Operator",
+      "description": "Menangani alur kerja operasional kreatif studio, dari manajemen order klien hingga proses produksi dan pascaproduksi.",
+      "details": ["Mengelola siklus order klien.", "Melakukan editing foto dan video.", "Memproduksi konten internal studio.", "Memastikan kualitas hasil akhir."]
+    },
+    {
+      "id": "ch5",
+      "year": "2024 - Present",
+      "company": "SAASFORGE STUDIO",
+      "role": "Founder & Lead Full-Stack Developer",
+      "description": "Membangun dan mengelola layanan pembuatan website berbasis Laravel, Filament, landing page, dan e-commerce.",
+      "details": ["Merancang arsitektur SaaS.", "Mengembangkan landing page dan e-commerce.", "Mengelola siklus pengembangan proyek.", "Melakukan optimasi teknis berkelanjutan."]
+    },
+    {
+      "id": "ch6",
+      "year": "2023",
+      "company": "INSPIRASI AGENCY",
+      "role": "Video Editor",
+      "description": "Berpartisipasi dalam fase pengembangan agensi kreatif sebagai editor video dan pembuat aset demo visual.",
+      "details": ["Merancang identitas visual dan gaya editing.", "Membuat aset video promosi.", "Menetapkan alur kerja editing.", "Membangun koordinasi antar departemen kreatif."]
+    }
+  ]
+}

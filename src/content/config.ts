@@ -13,4 +13,9 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { projects };
+const settings = defineCollection({
+  type: 'data',
+  schema: z.record(z.unknown()),
+});
+
+export const collections = { projects, settings };

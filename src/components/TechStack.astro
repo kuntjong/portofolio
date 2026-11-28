@@ -1,19 +1,13 @@
 ---
-const coreTech = [
-  { name: 'React', icon: 'React.png', desc: 'Library untuk membangun UI yang dinamis.' },
-  { name: 'Astro', icon: 'Astro.png', desc: 'Framework modern untuk performa web maksimal.' },
-  { name: 'JavaScript', icon: 'JS.png', desc: 'Logika utama di balik setiap interaksi digital.' },
-  { name: 'Figma', icon: 'Figma.png', desc: 'Membuat tampilan aplikasi mobile, situs web, hingga prototipe interaktif. ' },
-  { name: 'CSS', icon: 'Tailwind.png', desc: 'Styling sistem dengan presisi pixel.' }
-];
+import { getEntry } from 'astro:content';
 
-const supportTech = [
-  { name: 'Laravel', icon: 'Laravel.png', desc: 'Backend framework untuk sistem yang robust.' },
-  { name: 'Filament', icon: 'Filament.png', desc: 'TALL stack admin panel untuk manajemen data.' },
-  { name: 'Photoshop', icon: 'PS.png', desc: 'Manipulasi gambar dan digital imaging.' },
-  { name: 'Illustrator', icon: 'AI.png', desc: 'Desain vektor untuk branding dan aset visual.' },
-  { name: 'Canva', icon: 'Canva.png', desc: 'Tools cepat untuk layouting media sosial.' }
-];
+const techEntry = await getEntry('settings', 'tech');
+const tech = techEntry?.data as {
+  core: { name: string; icon: string; description: string }[];
+  support: { name: string; icon: string; description: string }[];
+};
+const coreTech = tech.core;
+const supportTech = tech.support;
 ---
 
 <section id="tech" class="h-screen w-full bg-[#8b5a2b] relative overflow-hidden flex items-center justify-center border-t-4 border-[#1a1a1a] wood-grain">
@@ -73,7 +67,7 @@ const supportTech = [
                 {coreTech.map((tech, index) => (
                     <div class="absolute top-1/2 left-1/2 w-16 h-16 md:w-20 md:h-20"
                         style={`margin-top: -48px; margin-left: -48px; --rot: ${index * (360 / coreTech.length)}deg; transform: rotate(var(--rot)) translateY(-20vh) rotate(calc(-1 * var(--rot)));`}>
-                        <button class="tech-card group" data-name={tech.name} data-desc={tech.desc}>
+                        <button class="tech-card group" data-name={tech.name} data-desc={tech.description}>
                             <div class="w-full h-full p-3 group-hover:-translate-y-3 transition-all duration-300">
                                 <img src={`/icons/${tech.icon}`} alt={tech.name} class="w-full h-full object-contain group-hover:invert transition-all" />
                             </div>
@@ -86,7 +80,7 @@ const supportTech = [
                 {supportTech.map((tech, index) => (
                     <div class="absolute top-1/2 left-1/2 w-12 h-12 md:w-18 md:h-18"
                         style={`margin-top: -32px; margin-left: -32px; --rot: ${index * (360 / supportTech.length)}deg; transform: rotate(var(--rot)) translateY(-28vh) rotate(calc(-1 * var(--rot)));`}>
-                        <button class="tech-card group" data-name={tech.name} data-desc={tech.desc}>
+                        <button class="tech-card group" data-name={tech.name} data-desc={tech.description}>
                             <div class="w-full h-full p-2 group-hover:-translate-y-2 transition-all duration-300">
                                 <img src={`/icons/${tech.icon}`} alt={tech.name} class="w-full h-full object-contain" />
                             </div>

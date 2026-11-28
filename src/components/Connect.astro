@@ -1,5 +1,14 @@
 ---
-// src/components/Connect.astro
+import { getEntry } from 'astro:content';
+
+const contactEntry = await getEntry('settings', 'contact');
+const contact = contactEntry?.data as {
+  headline: string;
+  description: string;
+  phone: string;
+  email: string;
+  location: string;
+};
 ---
 
 <section id="connect" class="relative bg-[#f2f0e9] min-h-screen flex flex-col items-center justify-center overflow-hidden border-t border-[#1a1a1a]/5">
@@ -34,25 +43,24 @@
   <div class="relative z-10 mt-40 max-w-4xl mx-auto px-6 text-center">
     
     <h2 class="text-5xl md:text-5xl font-black italic uppercase mb-8 text-[#1a1a1a] tracking-tighter">
-        "SYSTEM_READY. INPUT YOUR VISION, I'LL PROVIDE THE OUTPUT."
+        "{contact.headline}"
     </h2>
 
     <p class="text-xl md:text-2xl font-bold italic leading-tight text-[#1a1a1a] max-w-2xl mx-auto mb-12 uppercase">
-      Gak butuh basa-basi. Kalau lo punya ide gila yang butuh eksekusi teknis presisi dan visual yang berani,
-      channel komunikasi gue terbuka. Mari kita buat sesuatu yang berisik di industri ini.
+      {contact.description}
     </p>
 
     <div class="w-[2px] h-24 bg-[#b03333] mx-auto mb-10"></div>
 
     <div class="space-y-4 font-mono text-lg md:text-xl tracking-widest uppercase text-[#1a1a1a]">
-      <a href="tel:085740104220" class="block hover:text-[#b03333] transition-colors font-black">
-        0857-4010-4220
+      <a href={`tel:${contact.phone}`} class="block hover:text-[#b03333] transition-colors font-black">
+        {contact.phone}
       </a>
-      <a href="mailto:alifewafa9879@gmail.com" class="block hover:text-[#b03333] transition-colors font-black">
-        alifewafa9879@gmail.com
+      <a href={`mailto:${contact.email}`} class="block hover:text-[#b03333] transition-colors font-black">
+        {contact.email}
       </a>
       <p class="text-[#1a1a1a]/40 text-xs mt-6 tracking-[0.4em]">
-        Sleman, Yogyakarta
+        {contact.location}
       </p>
     </div>
 
