@@ -11,15 +11,20 @@
       "newTab": true
     },
     {
-      "name": "Behance",
-      "url": "https://www.behance.net/kuntjonghouse",
-      "newTab": true
-    },
-    {
       "name": "Saasforge Studio",
       "url": "https://saasforgestudio.my.id/",
       "newTab": true
+    },
+    {
+      "name": "Behance",
+      "url": "https://www.behance.net/kuntjonghouse",
+      "newTab": true
     }
   ],
-  "redirects": []
+  "redirects": [
+    {
+      "from": "Kuntjong House",
+      "to": "https://kuntjonghouse.com/"
+    }
+  ]
 }
