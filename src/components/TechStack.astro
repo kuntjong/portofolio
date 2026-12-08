@@ -79,7 +79,7 @@ const supportTech = tech.support;
             <div class="absolute inset-0 spin-container-reverse paused-spin orbit-group">
                 {supportTech.map((tech, index) => (
                     <div class="support-orbit-card absolute top-1/2 left-1/2 w-12 h-12 md:w-16 md:h-16"
-                        style={`--rot: ${index * (360 / supportTech.length)}deg; transform: rotate(var(--rot)) translateY(var(--orbit-distance)) rotate(calc(-1 * var(--rot)));`}>
+                        style={`--rot: ${index * (360 / supportTech.length)}deg; transform: rotate(calc(var(--rot) + var(--orbit-phase))) translateY(var(--orbit-distance)) rotate(calc(-1 * (var(--rot) + var(--orbit-phase))));`}>
                         <button class="tech-card group" data-name={tech.name} data-desc={tech.description}>
                             <div class="w-full h-full p-2 group-hover:-translate-y-2 transition-all duration-300">
                                 <img src={`/icons/${tech.icon}`} alt={tech.name} class="w-full h-full object-contain" />
@@ -137,7 +137,21 @@ const supportTech = tech.support;
         translate: -50% -50%;
     }
     .core-orbit-card { --orbit-distance: -38vw; }
-    .support-orbit-card { --orbit-distance: -43vw; }
+    .support-orbit-card { --orbit-distance: -43vw; --orbit-phase: 0deg; }
+
+    @media (max-width: 767px) {
+        .core-orbit-card {
+            width: 2.5rem;
+            height: 2.5rem;
+            --orbit-distance: -20vw;
+        }
+        .support-orbit-card {
+            width: 2.25rem;
+            height: 2.25rem;
+            --orbit-distance: -26vw;
+            --orbit-phase: 36deg;
+        }
+    }
 
     @media (min-width: 768px) {
         .core-orbit-card { --orbit-distance: -31vw; }

@@ -19,10 +19,10 @@ const navigation = navigationEntry?.data as {
 <section class="relative h-[100svh] w-full flex flex-col bg-retro-cream overflow-hidden">
     
     <div class="absolute top-[8%] md:top-[1%] w-full flex items-center z-0 select-none overflow-hidden">
-        <div class="animate-marquee flex whitespace-nowrap">
+        <div class="animate-marquee hero-marquee flex whitespace-nowrap">
             {[...Array(10)].map(() => (
                 <h1 class="text-[32vw] md:text-[28vw] font-black text-retro-red leading-none tracking-tighter pr-10 md:pr-20 uppercase">
-                    ABOUT ME 
+                    BUILD A STRONGER VISUAL PRESENCE.
                 </h1>
             ))}
         </div>
@@ -85,3 +85,9 @@ const navigation = navigationEntry?.data as {
     </div>
 </div>
 </section>
+
+<style>
+    .hero-marquee {
+        animation-duration: 110s;
+    }
+</style>
