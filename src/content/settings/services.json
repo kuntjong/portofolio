@@ -1,18 +1,20 @@
 {
-  "graphicDesignTitle": "Graphic Design",
+  "graphicDesignTitle": "Branding & Graphic Design",
   "graphicDesignItems": [
-    "Desain Logo & Branding Identitas Visual",
-    "Pembuatan Poster, Flyer, & Materi Promosi",
-    "Desain Media Sosial (Instagram, TikTok, FB)",
-    "Typography & Komposisi Visual Editorial",
+    "Brand Identity & Logo Design",
+    "Social Media & Campaign Design",
+    "Promotional Materials (Poster, Flyer & Banner)",
+    "Product Catalog, Menu & Layout Design",
+    "Typography & Editorial Design",
     "Digital Illustration & Photo Manipulation"
   ],
-  "webEngineeringTitle": "Web Engineering",
+  "webEngineeringTitle": "Website Development",
   "webEngineeringItems": [
-    "Sistem Informasi & Analisis Kebutuhan Bisnis",
-    "Development Landing Page & Web Portofolio",
-    "Integrasi Database & Manajemen Data User",
-    "Optimasi Kecepatan & SEO (Performance-First)",
-    "UI/UX Design dengan Fokus pada User Journey"
+    "Business Profile & Landing Page",
+    "Product Catalog Website",
+    "Custom Website & Web Application",
+    "UI/UX Design & Responsive Development",
+    "Website Maintenance & Content Management",
+    "SEO Optimization & Website Performance"
   ]
 }
