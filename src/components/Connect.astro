@@ -17,20 +17,20 @@ const contact = contactEntry?.data as {
   
   <div class="absolute top-24 left-1/2 -translate-x-1/2 w-full flex items-center justify-center">
     
-    <div class="absolute w-[200vw] rotate-[7deg] bg-[#b03333] py-5 shadow-2xl border-y border-black/10">
+    <div class="absolute w-[200vw] rotate-[7deg] bg-[#b03333] py-3 md:py-5 shadow-2xl border-y border-black/10">
       <div class="animate-marquee flex gap-12 whitespace-nowrap">
         {Array(20).fill(0).map(() => (
-          <span class="text-[#f2f0e9] font-black italic uppercase text-5xl tracking-tighter">
+          <span class="text-[#f2f0e9] font-black italic uppercase text-3xl md:text-5xl tracking-tighter">
             LET'S_CONNECT *
           </span>
         ))}
       </div>
     </div>
 
-    <div class="absolute w-[200vw] rotate-[-7deg] bg-[#1a1a1a] py-5 shadow-2xl border-y border-white/5">
+    <div class="absolute w-[200vw] rotate-[-7deg] bg-[#1a1a1a] py-3 md:py-5 shadow-2xl border-y border-white/5">
       <div class="animate-marquee-reverse flex gap-12 whitespace-nowrap">
         {Array(20).fill(0).map(() => (
-          <span class="text-[#f2f0e9] font-black italic uppercase text-5xl tracking-tighter">
+          <span class="text-[#f2f0e9] font-black italic uppercase text-3xl md:text-5xl tracking-tighter">
             LET'S_CONNECT *
           </span>
         ))}
@@ -40,19 +40,19 @@ const contact = contactEntry?.data as {
   </div>
 </div>
 
-  <div class="relative z-10 mt-40 max-w-4xl mx-auto px-6 text-center">
+  <div class="relative z-10 mt-24 md:mt-40 max-w-4xl mx-auto px-5 md:px-6 text-center">
     
-    <h2 class="text-5xl md:text-5xl font-black italic uppercase mb-8 text-[#1a1a1a] tracking-tighter">
+    <h2 class="text-3xl md:text-5xl font-black italic uppercase mb-6 md:mb-8 text-[#1a1a1a] tracking-tighter">
         "{contact.headline}"
     </h2>
 
-    <p class="text-xl md:text-2xl font-bold italic leading-tight text-[#1a1a1a] max-w-2xl mx-auto mb-12 uppercase">
+    <p class="text-base md:text-2xl font-bold italic leading-tight text-[#1a1a1a] max-w-2xl mx-auto mb-8 md:mb-12 uppercase">
       {contact.description}
     </p>
 
     <div class="w-[2px] h-24 bg-[#b03333] mx-auto mb-10"></div>
 
-    <div class="space-y-4 font-mono text-lg md:text-xl tracking-widest uppercase text-[#1a1a1a]">
+    <div class="space-y-4 font-mono text-base md:text-xl tracking-[0.12em] md:tracking-widest uppercase text-[#1a1a1a] break-words">
       <a href={`tel:${contact.phone}`} class="block hover:text-[#b03333] transition-colors font-black">
         {contact.phone}
       </a>

@@ -10,21 +10,21 @@ const coreTech = tech.core;
 const supportTech = tech.support;
 ---
 
-<section id="tech" class="h-screen w-full bg-[#8b5a2b] relative overflow-hidden flex items-center justify-center border-t-4 border-[#1a1a1a] wood-grain">
+<section id="tech" class="h-[100svh] w-full bg-[#8b5a2b] relative overflow-hidden flex items-center justify-center border-t-4 border-[#1a1a1a] wood-grain">
     
     <audio id="vinyl-audio" loop src="/assets/bg-music.mp3"></audio>
 
     <div id="music-prompt" class="absolute inset-0 z-[100] flex items-center justify-center bg-[#1a1a1a]/90 backdrop-blur-md p-6">
-        <div class="bg-[#f4f1ea] border-[10px] border-[#1a1a1a] p-12 max-w-md w-full shadow-[30px_30px_0px_0px_rgba(176,51,51,1)] text-center relative">
-            <h2 class="text-5xl font-black text-[#b03333] uppercase mb-8 italic tracking-tighter leading-none">DO YOU LIKE MUSIC?</h2>
-            <div class="flex gap-4">
-                <button id="btn-yes" class="flex-1 py-4 bg-[#1a1a1a] text-white font-black text-2xl hover:bg-[#b03333] transition-all shadow-[8px_8px_0px_0px_rgba(176,51,51,1)] cursor-pointer">YES</button>
-                <button id="btn-no" class="flex-1 py-4 border-4 border-[#1a1a1a] text-[#1a1a1a] font-black text-2xl hover:bg-white/50 transition-all cursor-pointer">NO</button>
+        <div class="bg-[#f4f1ea] border-[6px] md:border-[10px] border-[#1a1a1a] p-5 md:p-12 max-w-md w-full shadow-[12px_12px_0px_0px_rgba(176,51,51,1)] md:shadow-[30px_30px_0px_0px_rgba(176,51,51,1)] text-center relative">
+            <h2 class="text-3xl md:text-5xl font-black text-[#b03333] uppercase mb-5 md:mb-8 italic tracking-tighter leading-none">DO YOU LIKE MUSIC?</h2>
+            <div class="flex gap-3 md:gap-4">
+                <button id="btn-yes" class="flex-1 py-3 md:py-4 bg-[#1a1a1a] text-white font-black text-lg md:text-2xl hover:bg-[#b03333] transition-all shadow-[5px_5px_0px_0px_rgba(176,51,51,1)] md:shadow-[8px_8px_0px_0px_rgba(176,51,51,1)] cursor-pointer">YES</button>
+                <button id="btn-no" class="flex-1 py-3 md:py-4 border-4 border-[#1a1a1a] text-[#1a1a1a] font-black text-lg md:text-2xl hover:bg-white/50 transition-all cursor-pointer">NO</button>
             </div>
         </div>
     </div>
 
-    <div class="relative w-[95vw] h-[90vh] flex items-center justify-center gap-4 px-4">
+    <div class="relative w-full h-[90svh] flex items-center justify-center gap-4 px-3 md:px-4">
         
         <div class="hidden xl:flex w-[320px] h-[85vh] bg-[#1a1a1a] rounded-3xl border-[10px] border-[#222] flex-col items-center justify-around py-12 shadow-[20px_20px_0px_0px_rgba(0,0,0,0.3)]">
             <div class="w-44 h-44 bg-[#111] rounded-full border-8 border-[#222] flex items-center justify-center shadow-inner">
@@ -39,7 +39,7 @@ const supportTech = tech.support;
             </div>
         </div>
 
-        <div class="relative aspect-square h-full bg-[#a67c52] rounded-[40px] border-[12px] border-[#1a1a1a] shadow-[25px_25px_0px_0px_rgba(0,0,0,0.4)] flex items-center justify-center p-8 overflow-hidden">
+        <div class="record-platter relative aspect-square w-[92vw] h-[92vw] max-w-[70svh] max-h-[70svh] md:w-[82vw] md:h-[82vw] md:max-w-[78svh] md:max-h-[78svh] xl:w-[85vh] xl:h-[85vh] xl:max-w-none xl:max-h-none bg-[#a67c52] rounded-[24px] md:rounded-[40px] border-[8px] md:border-[12px] border-[#1a1a1a] shadow-[10px_10px_0px_0px_rgba(0,0,0,0.4)] md:shadow-[25px_25px_0px_0px_rgba(0,0,0,0.4)] flex items-center justify-center p-4 md:p-8 overflow-hidden">
             <div class="absolute inset-0 opacity-30 pointer-events-none wood-pattern-overlay"></div>
 
             <div id="tonearm" class="tonearm-idle absolute top-10 right-10 w-6 h-[45%] bg-[#1a1a1a] origin-top z-50 rounded-full shadow-2xl border-r-4 border-white/10 hidden md:block transition-transform duration-1000 ease-in-out">
@@ -65,8 +65,8 @@ const supportTech = tech.support;
 
             <div class="absolute inset-0 spin-container paused-spin orbit-group">
                 {coreTech.map((tech, index) => (
-                    <div class="absolute top-1/2 left-1/2 w-16 h-16 md:w-20 md:h-20"
-                        style={`margin-top: -48px; margin-left: -48px; --rot: ${index * (360 / coreTech.length)}deg; transform: rotate(var(--rot)) translateY(-20vh) rotate(calc(-1 * var(--rot)));`}>
+                    <div class="core-orbit-card absolute top-1/2 left-1/2 w-14 h-14 md:w-20 md:h-20"
+                        style={`--rot: ${index * (360 / coreTech.length)}deg; transform: rotate(var(--rot)) translateY(var(--orbit-distance)) rotate(calc(-1 * var(--rot)));`}>
                         <button class="tech-card group" data-name={tech.name} data-desc={tech.description}>
                             <div class="w-full h-full p-3 group-hover:-translate-y-3 transition-all duration-300">
                                 <img src={`/icons/${tech.icon}`} alt={tech.name} class="w-full h-full object-contain group-hover:invert transition-all" />
@@ -78,8 +78,8 @@ const supportTech = tech.support;
 
             <div class="absolute inset-0 spin-container-reverse paused-spin orbit-group">
                 {supportTech.map((tech, index) => (
-                    <div class="absolute top-1/2 left-1/2 w-12 h-12 md:w-18 md:h-18"
-                        style={`margin-top: -32px; margin-left: -32px; --rot: ${index * (360 / supportTech.length)}deg; transform: rotate(var(--rot)) translateY(-28vh) rotate(calc(-1 * var(--rot)));`}>
+                    <div class="support-orbit-card absolute top-1/2 left-1/2 w-12 h-12 md:w-16 md:h-16"
+                        style={`--rot: ${index * (360 / supportTech.length)}deg; transform: rotate(var(--rot)) translateY(var(--orbit-distance)) rotate(calc(-1 * var(--rot)));`}>
                         <button class="tech-card group" data-name={tech.name} data-desc={tech.description}>
                             <div class="w-full h-full p-2 group-hover:-translate-y-2 transition-all duration-300">
                                 <img src={`/icons/${tech.icon}`} alt={tech.name} class="w-full h-full object-contain" />
@@ -109,11 +109,11 @@ const supportTech = tech.support;
         </div>
     </div>
 
-    <div id="tech-modal" class="fixed inset-0 z-[200] flex items-center justify-center bg-[#1a1a1a]/95 hidden backdrop-blur-sm p-6">
-        <div class="bg-[#f4f1ea] border-[10px] border-[#1a1a1a] p-10 max-w-lg w-full shadow-[30px_30px_0px_0px_rgba(176,51,51,1)]">
-            <h2 id="modal-title" class="text-6xl font-black text-[#b03333] uppercase mb-4 italic tracking-tighter"></h2>
-            <p id="modal-desc" class="text-2xl font-bold text-[#1a1a1a] mb-10 leading-tight"></p>
-            <button id="close-modal" class="w-full py-5 bg-[#1a1a1a] text-white font-black text-2xl hover:bg-[#b03333] transition-all uppercase shadow-[5px_5px_0px_0px_rgba(176,51,51,1)]">CLOSE</button>
+    <div id="tech-modal" class="fixed inset-0 z-[200] flex items-center justify-center bg-[#1a1a1a]/95 hidden backdrop-blur-sm p-4 md:p-6">
+        <div class="bg-[#f4f1ea] border-[6px] md:border-[10px] border-[#1a1a1a] p-5 md:p-10 max-w-lg w-full shadow-[12px_12px_0px_0px_rgba(176,51,51,1)] md:shadow-[30px_30px_0px_0px_rgba(176,51,51,1)]">
+            <h2 id="modal-title" class="text-4xl md:text-6xl font-black text-[#b03333] uppercase mb-3 md:mb-4 italic tracking-tighter"></h2>
+            <p id="modal-desc" class="text-lg md:text-2xl font-bold text-[#1a1a1a] mb-6 md:mb-10 leading-tight"></p>
+            <button id="close-modal" class="w-full py-3 md:py-5 bg-[#1a1a1a] text-white font-black text-xl md:text-2xl hover:bg-[#b03333] transition-all uppercase shadow-[5px_5px_0px_0px_rgba(176,51,51,1)]">CLOSE</button>
         </div>
     </div>
 </section>
@@ -131,6 +131,23 @@ const supportTech = tech.support;
     .paused-spin { animation-play-state: paused !important; }
     .orbit-group { pointer-events: none; }
     .tech-card { pointer-events: auto; }
+    .core-orbit-card,
+    .support-orbit-card {
+        margin: 0;
+        translate: -50% -50%;
+    }
+    .core-orbit-card { --orbit-distance: -38vw; }
+    .support-orbit-card { --orbit-distance: -43vw; }
+
+    @media (min-width: 768px) {
+        .core-orbit-card { --orbit-distance: -31vw; }
+        .support-orbit-card { --orbit-distance: -36vw; }
+    }
+
+    @media (min-width: 1280px) {
+        .core-orbit-card { --orbit-distance: -20vh; }
+        .support-orbit-card { --orbit-distance: -28vh; }
+    }
 </style>
 
 <script>

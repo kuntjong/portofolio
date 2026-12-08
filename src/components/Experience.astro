@@ -98,27 +98,27 @@ const experiences = (experienceEntry?.data as {
 */
 ---
 
-<section id="experience" class="h-screen w-full bg-[#1a1a1a] flex items-center justify-center p-6 gap-6 border-t-8 border-black shadow-inner overflow-hidden">
+<section id="experience" class="h-[100svh] w-full bg-[#1a1a1a] flex flex-col md:flex-row items-stretch md:items-center justify-center p-3 md:p-6 gap-3 md:gap-6 border-t-8 border-black shadow-inner overflow-hidden">
     
-    <div class="w-1/3 h-[85vh] bg-[#2a2a2a] border-[10px] border-[#333] rounded-3xl p-8 flex flex-col shadow-[20px_20px_0px_0px_rgba(0,0,0,0.5)]">
-        <div class="mb-8 border-b-4 border-black pb-4">
-            <h2 class="text-3xl font-black text-[#b03333] italic uppercase tracking-tighter">Experiences</h2>
-            <p class="text-[10px] text-white/30 font-mono">SELECT CHANNEL TO VIEW FEED</p>
+    <div class="w-full md:w-1/3 h-[22svh] md:h-[85vh] bg-[#2a2a2a] border-4 md:border-[10px] border-[#333] rounded-2xl md:rounded-3xl p-3 md:p-8 flex flex-col shadow-[8px_8px_0px_0px_rgba(0,0,0,0.5)] md:shadow-[20px_20px_0px_0px_rgba(0,0,0,0.5)]">
+        <div class="mb-2 md:mb-8 border-b-2 md:border-b-4 border-black pb-2 md:pb-4">
+            <h2 class="text-lg md:text-3xl font-black text-[#b03333] italic uppercase tracking-tighter">Experiences</h2>
+            <p class="text-[8px] md:text-[10px] text-white/30 font-mono">SELECT CHANNEL TO VIEW FEED</p>
         </div>
 
-        <div class="flex-1 space-y-4 overflow-y-auto pr-2 custom-scroll">
+        <div class="flex-1 flex md:block gap-2 md:space-y-4 overflow-x-auto md:overflow-x-hidden overflow-y-hidden md:overflow-y-auto pr-1 md:pr-2 custom-scroll">
             {experiences.map((exp, index) => (
                 <button 
-                    class="channel-btn w-full group text-left p-4 bg-[#111] border-l-8 border-[#b03333] hover:bg-[#b03333] transition-all duration-300 shadow-lg"
+                    class="channel-btn shrink-0 md:shrink w-[180px] md:w-full group text-left p-3 md:p-4 bg-[#111] border-l-4 md:border-l-8 border-[#b03333] hover:bg-[#b03333] transition-all duration-300 shadow-lg"
                     data-target={exp.id}
                 >
                     <span class="text-[10px] font-black text-[#b03333] group-hover:text-white block mb-1 uppercase tracking-widest">CH-0{index + 1}</span>
-                    <h3 class="text-xl font-black text-white group-hover:text-black truncate uppercase italic">{exp.company}</h3>
+                    <h3 class="text-sm md:text-xl font-black text-white group-hover:text-black truncate uppercase italic">{exp.company}</h3>
                 </button>
             ))}
         </div>
 
-        <div class="mt-8 pt-6 border-t-4 border-black flex justify-around">
+        <div class="hidden md:flex mt-8 pt-6 border-t-4 border-black justify-around">
             <div class="w-12 h-12 rounded-full bg-[#333] border-4 border-black shadow-inner flex items-center justify-center">
                 <div class="w-1 h-4 bg-[#b03333] -rotate-45 rounded-full"></div>
             </div>
@@ -128,32 +128,32 @@ const experiences = (experienceEntry?.data as {
         </div>
     </div>
 
-    <div class="flex-1 h-[85vh] bg-[#2a2a2a] border-[15px] border-[#382b21] rounded-[60px] relative p-12 shadow-[40px_40px_0px_0px_rgba(0,0,0,0.4)] flex items-center justify-center">
-        <div class="absolute inset-4 bg-[#111] rounded-[40px] shadow-inner overflow-hidden border-[20px] border-[#1a1a1a]">
+    <div class="w-full flex-1 md:flex-auto md:h-[85vh] bg-[#2a2a2a] border-8 md:border-[15px] border-[#382b21] rounded-[24px] md:rounded-[60px] relative p-3 md:p-12 shadow-[10px_10px_0px_0px_rgba(0,0,0,0.4)] md:shadow-[40px_40px_0px_0px_rgba(0,0,0,0.4)] flex items-center justify-center">
+        <div class="absolute inset-2 md:inset-4 bg-[#111] rounded-[16px] md:rounded-[40px] shadow-inner overflow-hidden border-[8px] md:border-[20px] border-[#1a1a1a]">
             
             <div class="absolute inset-0 z-20 pointer-events-none crt-overlay opacity-20"></div>
             <div class="absolute inset-0 z-10 pointer-events-none scanline-effect"></div>
 
-            <div id="tv-screen" class="relative h-full w-full flex flex-col justify-start p-12 transition-all duration-500 overflow-y-auto custom-scroll">
+            <div id="tv-screen" class="relative h-full w-full flex flex-col justify-start p-4 md:p-12 transition-all duration-500 overflow-y-auto custom-scroll">
                 <div id="tv-static" class="absolute inset-0 bg-white/5 opacity-0 z-30 pointer-events-none"></div>
                 
                 <div id="display-info" class="space-y-6">
-                    <div class="inline-block bg-[#b03333] text-white px-4 py-1 text-2xl font-black italic uppercase skew-x-[-12deg]">
+                    <div class="inline-block bg-[#b03333] text-white px-3 md:px-4 py-1 text-sm md:text-2xl font-black italic uppercase skew-x-[-12deg]">
                         NOW SHOWING: <span id="view-year">2026</span>
                     </div>
-                    <h1 id="view-company" class="text-6xl font-black text-white uppercase italic leading-none tracking-tighter">SELECT CHANNEL</h1>
-                    <h2 id="view-role" class="text-3xl font-bold text-[#b03333] uppercase">Waiting for signal...</h2>
+                    <h1 id="view-company" class="text-3xl md:text-6xl font-black text-white uppercase italic leading-none tracking-tighter">SELECT CHANNEL</h1>
+                    <h2 id="view-role" class="text-lg md:text-3xl font-bold text-[#b03333] uppercase">Waiting for signal...</h2>
                     
                     <div class="w-full h-1 bg-white/20 my-6"></div>
                     
                     <div id="view-desc" class="space-y-4">
-                        <p class="text-2xl font-bold text-white/70 max-w-2xl leading-tight">Gunakan panel kontrol di sebelah kiri untuk menelusuri riwayat pekerjaan.</p>
+                        <p class="text-sm md:text-2xl font-bold text-white/70 max-w-2xl leading-tight">Pilih channel untuk menelusuri riwayat pengalaman.</p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="absolute right-[-10px] top-1/2 -translate-y-1/2 flex flex-col gap-4">
+        <div class="hidden md:flex absolute right-[-10px] top-1/2 -translate-y-1/2 flex-col gap-4">
              <div class="w-8 h-8 rounded-full bg-[#1a1a1a] border-4 border-[#333]"></div>
              <div class="w-8 h-8 rounded-full bg-[#1a1a1a] border-4 border-[#333]"></div>
         </div>
@@ -211,12 +211,12 @@ const experiences = (experienceEntry?.data as {
                 // Update Detailed Description and Points
                 const viewDesc = document.getElementById('view-desc');
                 
-                let htmlContent = `<p class="text-xl font-bold text-white/80 leading-snug mb-6">${data.description}</p>`;
+                let htmlContent = `<p class="text-sm md:text-xl font-bold text-white/80 leading-snug mb-4 md:mb-6">${data.description}</p>`;
                 htmlContent += `<ul class="space-y-4">`;
                 
                 data.details.forEach(point => {
                     htmlContent += `
-                        <li class="flex items-start gap-3 text-lg font-mono text-[#32cd32]">
+                        <li class="flex items-start gap-2 md:gap-3 text-xs md:text-lg font-mono text-[#32cd32]">
                             <span class="mt-1 flex-shrink-0">>></span>
                             <span>${point}</span>
                         </li>`;

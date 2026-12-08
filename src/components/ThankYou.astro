@@ -11,16 +11,16 @@ const thankYouLines = contact.thankYouText.split('. ').map(line => line.trim()).
 ---
 
 <section class="relative bg-[#f2f0e9] min-h-screen overflow-hidden">  
-<div class="relative w-full h-screen max-w-7xl mx-auto px-6">    
+<div class="relative w-full h-[100svh] max-w-7xl mx-auto px-4 md:px-6">    
     
-    <div class="absolute top-10 left-6 md:top-26 md:left-1 max-w-[300px] text-left z-0 animate-fade-in-up">
-      <h2 class="text-[#b03333] text-[15vw] md:text-[13rem] font-black leading-[0.8] tracking-tighter uppercase pointer-events-none italic">
+    <div class="absolute top-6 left-4 md:top-26 md:left-1 max-w-[300px] text-left z-0 animate-fade-in-up">
+      <h2 class="text-[#b03333] text-[18vw] md:text-[13rem] font-black leading-[0.8] tracking-tighter uppercase pointer-events-none italic">
         THANK<br/>YOU.
       </h2>
     </div>
 
-    <div class="absolute top-10 right-6 md:top-30 md:right-12 max-w-[300px] text-right z-20 animate-fade-in-right">
-      <p class="text-[#1a1a1a] font-bold uppercase text-xs md:text-sm leading-tight tracking-tight border-r-2 border-[#b03333] pr-4">
+    <div class="absolute top-[31%] right-4 md:top-30 md:right-12 max-w-[220px] md:max-w-[300px] text-right z-20 animate-fade-in-right">
+      <p class="bg-[#f2f0e9]/90 text-[#1a1a1a] font-bold uppercase text-[9px] md:text-sm leading-tight tracking-tight border-r-2 border-[#b03333] pr-3 md:pr-4">
         {thankYouLines.map(line => <>{line}{line.endsWith('.') ? '' : '.'}<br /></>)}
       </p>
     </div>
@@ -32,13 +32,13 @@ const thankYouLines = contact.thankYouText.split('. ').map(line => line.trim()).
         <img 
           src={contact.portrait}
           alt="Alif Wafa" 
-          class="h-[500px] md:h-[750px] w-auto object-contain block drop-shadow-2xl"
+          class="h-[52svh] md:h-[750px] max-h-[460px] md:max-h-none w-auto object-contain block drop-shadow-2xl"
         />
       </div>
     </div>
 
-    <div class="absolute bottom-10 right-6 md:bottom-20 md:right-12 text-right z-20 animate-fade-in">
-      <h3 class="text-[#b03333] text-4xl md:text-3xl font-black leading-none uppercase italic tracking-tighter">
+    <div class="absolute bottom-3 right-3 md:bottom-20 md:right-12 text-right z-30 animate-fade-in">
+      <h3 class="inline-block bg-[#f2f0e9] px-2 py-1 text-[#b03333] text-2xl md:text-3xl font-black leading-none uppercase italic tracking-tighter">
         {contact.greeting}
       </h3>
     </div>
