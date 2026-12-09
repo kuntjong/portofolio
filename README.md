@@ -12,6 +12,14 @@ npm run dev
 Open `http://localhost:4321/keystatic` for the CMS.
 The CMS uses Keystatic Cloud in local development and production.
 
+## Publishing CMS changes
+
+Keystatic Cloud saves edits to the `update-project` branch. GitHub Actions
+automatically merges that branch into `main`, which triggers the production
+deployment. Check the **Publish Keystatic content** workflow in the Actions tab
+if an update does not appear; merge conflicts or permission issues are reported
+there.
+
 ## Menu and redirects
 
 Use the **Menu dan redirect** setting in Keystatic to edit the links displayed
