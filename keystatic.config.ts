@@ -24,6 +24,10 @@ export default config({
         category: fields.text({ label: 'Category' }),
         year: fields.text({ label: 'Year' }),
         concept: fields.text({ label: 'Short Concept', multiline: true }),
+        link: fields.url({
+          label: 'Project Link (Optional)',
+          description: 'Link to the live project or an external project page.',
+        }),
         previewImage: fields.image({
           label: 'Preview Image',
           directory: 'public/assets/projects',
