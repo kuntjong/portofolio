@@ -70,6 +70,17 @@ const project = entry.data;
               </p>
             </div>
 
+            {project.link && (
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-3 bg-[#b03333] px-5 py-4 font-black italic uppercase tracking-widest text-white transition-colors hover:bg-[#1a1a1a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b03333]"
+              >
+                Visit_Project <span aria-hidden="true">↗</span>
+              </a>
+            )}
+
             <div class="pt-8 border-t border-[#1a1a1a]/10 grid grid-cols-2 gap-4 font-mono text-[9px] uppercase tracking-tighter">
               <div>
                 <p class="text-[#1a1a1a]/30 mb-1">Year_Prod</p>

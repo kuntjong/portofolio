@@ -8,6 +8,10 @@ const projects = defineCollection({
     category: z.string(),
     year: z.string(),
     concept: z.string(),
+    link: z.string().url()
+      .refine(value => ['http:', 'https:'].includes(new URL(value).protocol))
+      .nullable()
+      .optional(),
     previewImage: z.string(),
     gallery: z.array(z.string()).optional(),
   }),
